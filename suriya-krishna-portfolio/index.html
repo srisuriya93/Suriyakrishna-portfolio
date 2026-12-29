@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Suriya Krishna — AI Creative Developer & Visual Designer. Full-stack Python developer, Graphic Designer & UI/UX specialist." />
+  <title>Suriya Krishna — Future Digital Lab</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="static/css/main.css" />
+
+  <style>
+    /* ── STATS COUNTER ── */
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .stat-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+      transition: border-color .3s;
+    }
+
+    .stat-item:hover {
+      border-color: var(--accent-lime);
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent-lime);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      letter-spacing: .05em;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .skill-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      transition: all .3s;
+    }
+
+    .skill-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-4px);
+    }
+
+    .skill-card-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .skill-card-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      padding: 5px 12px;
+      border-radius: 20px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+    }
+
+    .skill-tag.lime {
+      border-color: rgba(198, 255, 61, .3);
+      color: var(--accent-lime);
+      background: var(--accent-lime-dim);
+    }
+
+    .skill-tag.blue {
+      border-color: rgba(84, 217, 255, .3);
+      color: var(--accent-blue);
+      background: var(--accent-blue-dim);
+    }
+
+    /* ── EXPERIENCE ── */
+    .timeline {
+      position: relative;
+      padding-left: 32px;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--accent-lime), var(--accent-blue), transparent);
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 40px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: -38px;
+      top: 6px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent-lime);
+      border: 2px solid var(--bg-secondary);
+      box-shadow: 0 0 10px rgba(198, 255, 61, .5);
+    }
+
+    .timeline-period {
+      font-family: var(--font-mono);
+      font-size: .7rem;
+      letter-spacing: .1em;
+      color: var(--accent-blue);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .timeline-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .timeline-org {
+      font-size: .85rem;
+      color: var(--accent-lime);
+      margin-bottom: 10px;
+    }
+
+    .timeline-desc {
+      font-size: .88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ── PROJECTS ── */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 40px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      padding: 8px 18px;
+      border-radius: 20px;
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all .2s;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-lime);
+      color: var(--accent-lime);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-lime);
+      color: var(--bg-primary);
+      border-color: var(--accent-lime);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      transition: all .4s var(--ease-out-expo);
+      cursor: pointer;
+    }
+
+    .project-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .4);
+    }
+
+    .project-card.hidden {
+      display: none;
+    }
+
+    .project-thumb {
+      aspect-ratio: 16/9;
+      background: var(--bg-elevated);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .project-thumb-emoji {
+      font-size: 3.5rem;
+    }
+
+    .project-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 50%, rgba(7, 9, 13, .8));
+    }
+
+    .project-info {
+      padding: 24px;
+    }
+
+    .project-category {
+      font-family: var(--font-mono);
+      font-size: .68rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 8px;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .project-desc {
+      font-size: .85rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: .66rem;
+      padding: 4px 10px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+    }
+
+    .project-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .project-btn {
+      font-size: .75rem;
+      font-weight: 600;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      transition: all .2s;
+    }
+
+    .project-btn.primary {
+      background: var(--accent-lime);
+      color: var(--bg-primary);
+      border-color: var(--accent-lime);
+    }
+
+    .project-btn.primary:hover {
+      background: #d4ff5e;
+    }
+
+    .project-btn:hover {
+      border-color: var(--accent-lime);
+      color: var(--accent-lime);
+    }
+
+    /* ── SERVICES ── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 36px 30px;
+      transition: all .35s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: var(--accent-lime-glow);
+      pointer-events: none;
+    }
+
+    .service-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-6px);
+    }
+
+    .service-icon {
+      font-size: 2.2rem;
+      margin-bottom: 20px;
+    }
+
+    .service-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .service-desc {
+      font-size: .88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials-track {
+      display: flex;
+      gap: 24px;
+      overflow-x: auto;
+      padding-bottom: 20px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .testimonials-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .testimonial-card {
+      flex: 0 0 360px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-xl);
+      padding: 32px;
+    }
+
+    .testimonial-stars {
+      color: var(--accent-lime);
+      font-size: .9rem;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-text {
+      font-size: .92rem;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      border: 1px solid var(--border-light);
+    }
+
+    .testimonial-name {
+      font-family: var(--font-display);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .testimonial-role {
+      font-size: .75rem;
+      color: var(--text-tertiary);
+    }
+
+    /* ── CONTACT ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      transition: border-color .2s;
+    }
+
+    .contact-item:hover {
+      border-color: var(--border-accent);
+    }
+
+    .contact-item-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent-lime-dim);
+      border-radius: var(--radius-sm);
+      color: var(--accent-lime);
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item-label {
+      font-size: .72rem;
+      font-family: var(--font-mono);
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      margin-bottom: 3px;
+    }
+
+    .contact-item-value {
+      font-size: .9rem;
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-label {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .form-input,
+    .form-textarea {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      color: var(--text-primary);
+      font-family: var(--font-primary);
+      font-size: .9rem;
+      transition: border-color .2s;
+      resize: none;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: var(--accent-lime);
+    }
+
+    .form-textarea {
+      height: 140px;
+    }
+
+    .form-submit {
+      background: var(--accent-lime);
+      color: var(--bg-primary);
+      font-weight: 700;
+      font-size: .88rem;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      letter-spacing: .03em;
+      transition: all .2s;
+    }
+
+    .form-submit:hover {
+      background: #d4ff5e;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(198, 255, 61, .25);
+    }
+
+    /* ── AI CHAT ── */
+    .ai-chat-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--accent-lime);
+      color: var(--bg-primary);
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      cursor: pointer;
+      box-shadow: 0 4px 20px rgba(198, 255, 61, .35);
+      transition: all .3s;
+    }
+
+    .ai-chat-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .ai-chat-window {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      width: 360px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      z-index: 500;
+      display: none;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .5);
+      flex-direction: column;
+      max-height: 520px;
+    }
+
+    .ai-chat-window.open {
+      display: flex;
+    }
+
+    .ai-chat-header {
+      padding: 18px 20px;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ai-chat-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-lime-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-lime);
+      font-size: 1.1rem;
+    }
+
+    .ai-chat-name {
+      font-family: var(--font-display);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .ai-chat-status {
+      font-size: .72rem;
+      color: var(--accent-lime);
+    }
+
+    .ai-chat-close {
+      margin-left: auto;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .ai-chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ai-msg {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 16px;
+      font-size: .85rem;
+      line-height: 1.6;
+    }
+
+    .ai-msg.bot {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      align-self: flex-start;
+      border-radius: 4px 16px 16px 16px;
+    }
+
+    .ai-msg.user {
+      background: var(--accent-lime);
+      color: var(--bg-primary);
+      align-self: flex-end;
+      border-radius: 16px 4px 16px 16px;
+      font-weight: 500;
+    }
+
+    .ai-quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 0 16px 12px;
+    }
+
+    .ai-chat-input-row {
+      display: flex;
+      gap: 10px;
+      padding: 12px 16px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .ai-chat-input {
+      flex: 1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 10px 16px;
+      color: var(--text-primary);
+      font-size: .85rem;
+      font-family: var(--font-primary);
+    }
+
+    .ai-chat-input:focus {
+      outline: none;
+      border-color: var(--accent-lime);
+    }
+
+    .ai-send-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent-lime);
+      color: var(--bg-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .9rem;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--bg-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding: 60px 0 30px;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-brand-name {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .footer-brand-desc {
+      font-size: .88rem;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      max-width: 300px;
+      margin-bottom: 20px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 10px;
+    }
+
+    .footer-heading {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-link {
+      font-size: .88rem;
+      color: var(--text-secondary);
+      transition: color .2s;
+    }
+
+    .footer-link:hover {
+      color: var(--accent-lime);
+    }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .footer-copy {
+      font-size: .8rem;
+      color: var(--text-tertiary);
+    }
+
+    .footer-made {
+      font-family: var(--font-mono);
+      font-size: .72rem;
+      color: var(--text-tertiary);
+    }
+
+    .footer-made span {
+      color: var(--accent-lime);
+    }
+
+    /* ── SCROLL TO TOP ── */
+    .scroll-top {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all .3s;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 400;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .scroll-top:hover {
+      border-color: var(--accent-lime);
+      color: var(--accent-lime);
+      transform: translateY(-3px);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .hero-content .container {
+        grid-template-columns: 1fr;
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .about-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-top {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ══════════════════════ CUSTOM CURSOR ══════════════════════ -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- ══════════════════════ PRELOADER ══════════════════════ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-logo">SURIYA</div>
+    <div class="preloader-bar">
+      <div class="preloader-bar-fill"></div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ NAVBAR ══════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <span class="nav-logo-dot"></span>
+        SURIYA
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="nav-cta">Let's Talk</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════ HERO ══════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-particles" id="heroParticles"></div>
+      <div class="hero-gradient-orb orb-1"></div>
+      <div class="hero-gradient-orb orb-2"></div>
+    </div>
+
+    <canvas id="hero-canvas"></canvas>
+
+    <div class="hero-content">
+      <div class="container">
+        <div class="hero-left">
+          <div class="hero-status">
+            <span class="status-dot"></span>
+            Available for Work · 2026
+          </div>
+
+          <h1 class="hero-name">
+            <span>SURIYA</span><br />
+            <span class="gradient-text">KRISHNA</span>
+          </h1>
+
+          <div class="hero-roles">
+            <div class="hero-role">Full Stack Python Developer</div>
+            <div class="hero-role">Graphic Designer</div>
+          </div>
+
+          <div class="hero-tagline">IMAGINATION MEETS INTELLIGENCE.</div>
+
+          <p class="hero-description">
+            I design compelling visual experiences and build intelligent digital products
+            using modern web technologies and AI.
+          </p>
+
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-primary">
+              <i class="fas fa-rocket btn-icon"></i> Explore My Universe
+            </a>
+            <a href="#contact" class="btn btn-secondary">
+              <i class="fas fa-paper-plane btn-icon"></i> Let's Collaborate
+            </a>
+          </div>
+
+          <div class="hero-social">
+            <a href="#" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" title="Behance"><i class="fab fa-behance"></i></a>
+            <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" title="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+
+        <div class="hero-right">
+          <div class="hero-3d-container">
+            <!-- Three.js renders here -->
+            <div class="hero-floating-cards">
+              <div class="floating-card card-1">
+                <div class="floating-card-label">Projects Done</div>
+                <div class="floating-card-value">10+</div>
+              </div>
+              <div class="floating-card card-2">
+                <div class="floating-card-label">Tech Stack</div>
+                <div class="floating-card-value">Python · Django · JS</div>
+              </div>
+              <div class="floating-card card-3">
+                <div class="floating-card-label">Design Tools</div>
+                <div class="floating-card-value">Figma · CorelDRAW</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span class="scroll-indicator-text">Scroll</span>
+      <div class="scroll-indicator-line"></div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════════════ ABOUT ══════════════════════ -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <!-- Left: Image -->
+        <div class="about-image-wrapper reveal">
+          <div class="about-image">
+            <div class="about-image-placeholder">
+              <div class="about-image-placeholder-icon">👤</div>
+              <div class="about-image-placeholder-text">Suriya Krishna<br />[ Portrait Coming Soon ]</div>
+            </div>
+          </div>
+          <div class="about-image-badge">🚀 Available Now</div>
+        </div>
+
+        <!-- Right: Content -->
+        <div>
+          <div class="reveal">
+            <span class="section-label">Who I Am</span>
+            <h2 class="section-title">Digital Creator <span class="gradient-text">Meets</span> Code Craftsman</h2>
+          </div>
+
+          <div class="about-content-blocks">
+            <div class="about-block reveal reveal-delay-1">
+              <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:10px;font-size:1rem;">
+                ✦ Creative Philosophy
+              </h4>
+              <p style="font-size:.9rem;color:var(--text-secondary);line-height:1.8;">
+                I believe great design is invisible — it guides, delights, and empowers without friction.
+                My work lives at the intersection of intelligent code and expressive visuals.
+              </p>
+            </div>
+
+            <div class="about-block reveal reveal-delay-2">
+              <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:10px;font-size:1rem;">
+                ⚡ What I Build
+              </h4>
+              <p style="font-size:.9rem;color:var(--text-secondary);line-height:1.8;">
+                Full-stack Python applications with Django, database-driven platforms, AI-integrated tools,
+                and visually stunning brand identities — from concept to production.
+              </p>
+            </div>
+
+            <div class="about-block reveal reveal-delay-3">
+              <h4 style="font-family:var(--font-display);font-weight:700;margin-bottom:10px;font-size:1rem;">
+                🎓 Education & Certifications
+              </h4>
+              <p style="font-size:.9rem;color:var(--text-secondary);line-height:1.8;">
+                Pursuing Computer Science · Certified in Python Development · Graphic Design & Branding.
+                Self-taught in Three.js, GSAP, and advanced CSS.
+              </p>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="about-stats reveal">
+            <div class="stat-item">
+              <div class="stat-number" data-target="10">0</div>
+              <div class="stat-label">Projects</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="3">0</div>
+              <div class="stat-label">Years Coding</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="10">0</div>
+              <div class="stat-label">Clients</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number" data-target="100">0</div>
+              <div class="stat-label">% Dedication</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════════════ SKILLS ══════════════════════ -->
+  <section class="section" id="skills">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:60px;">
+        <span class="section-label" style="justify-content:center;">Technical Arsenal</span>
+        <h2 class="section-title">Skills &amp; <span class="gradient-text">Expertise</span></h2>
+        <p class="section-subtitle" style="margin:0 auto;">Tools I use to transform ideas into digital realities.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <div class="skill-card-icon">🐍</div>
+          <div class="skill-card-title">Python Development</div>
+          <div class="skill-tags">
+            <span class="skill-tag lime">Python</span>
+            <span class="skill-tag lime">Django</span>
+            <span class="skill-tag">Django REST</span>
+            <span class="skill-tag">Flask</span>
+            <span class="skill-tag">FastAPI</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-1">
+          <div class="skill-card-icon">🌐</div>
+          <div class="skill-card-title">Frontend</div>
+          <div class="skill-tags">
+            <span class="skill-tag lime">HTML5</span>
+            <span class="skill-tag lime">CSS3</span>
+            <span class="skill-tag blue">JavaScript</span>
+            <!-- <span class="skill-tag">Three.js</span> -->
+            <!-- <span class="skill-tag">GSAP</span>
+            <span class="skill-tag">React</span> -->
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-2">
+          <div class="skill-card-icon">🗄️</div>
+          <div class="skill-card-title">Databases</div>
+          <div class="skill-tags">
+            <span class="skill-tag lime">MySQL</span>
+            <span class="skill-tag blue">MongoDB</span>
+            <span class="skill-tag">SQLite</span>
+            <span class="skill-tag">PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-3">
+          <div class="skill-card-icon">🎨</div>
+          <div class="skill-card-title">Design &amp; Branding</div>
+          <div class="skill-tags">
+            <span class="skill-tag lime">Figma</span>
+            <span class="skill-tag lime">CorelDRAW</span>
+            <span class="skill-tag">Photoshop</span>
+            <span class="skill-tag">Illustrator</span>
+            <span class="skill-tag">Branding</span>
+            <span class="skill-tag">UI/UX</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card-icon">🤖</div>
+          <div class="skill-card-title">AI &amp; Tools</div>
+          <div class="skill-tags">
+            <span class="skill-tag blue">AI Integration</span>
+            <span class="skill-tag blue">REST APIs</span>
+            <span class="skill-tag">Git</span>
+            <span class="skill-tag">Linux</span>
+            <span class="skill-tag">Docker</span>
+          </div>
+        </div>
+
+        <div class="skill-card reveal reveal-delay-1">
+          <div class="skill-card-icon">✍️</div>
+          <div class="skill-card-title">Creative Skills</div>
+          <div class="skill-tags">
+            <span class="skill-tag lime">Logo Design</span>
+            <span class="skill-tag lime">Poster Design</span>
+            <span class="skill-tag">Typography</span>
+            <span class="skill-tag">Motion</span>
+            <span class="skill-tag">3D Design</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════════════ EXPERIENCE ══════════════════════ -->
+  <section class="section" id="experience" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:60px;">
+        <span class="section-label">Career Journey</span>
+        <h2 class="section-title">Experience &amp; <span class="gradient-text">Education</span></h2>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:60px;">
+        <!-- Experience -->
+        <div class="reveal">
+          <h3
+            style="font-family:var(--font-mono);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-lime);margin-bottom:30px;">
+            // Work Experience
+          </h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <!-- <div class="timeline-dot"></div>
+              <div class="timeline-period">2025 — Present</div>
+              <div class="timeline-title">AI Creative Developer</div>
+              <div class="timeline-org">Freelance / Self-employed</div>
+              <div class="timeline-desc">Building AI-powered web apps and designing brand identities for clients across
+                tech, automotive, and creative industries.</div> -->
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-period">2024 — 2025</div>
+              <div class="timeline-title">Full Stack Python Developer</div>
+              <div class="timeline-org">Personal Projects</div>
+              <div class="timeline-desc">Developed Django-based platforms including a Student Management System,
+                automotive booking site, and AI portfolio assistant.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-period">2025 — 2026</div>
+              <div class="timeline-title">Graphic Designer</div>
+              <div class="timeline-org">YES KEY PRINTPARK / Freelance</div>
+              <div class="timeline-desc">Created logos, brand guides, automotive posters, and UI mockups. Specialised in
+                dark-futuristic visual language.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education -->
+        <div class="reveal reveal-delay-2">
+          <h3
+            style="font-family:var(--font-mono);font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-blue);margin-bottom:30px;">
+            // Education &amp; Certs
+          </h3>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot" style="background:var(--accent-blue);box-shadow:0 0 10px rgba(84,217,255,.5);">
+              </div>
+              <div class="timeline-period">2024 — pass out</div>
+              <div class="timeline-title">B.Sc. Mathematics</div>
+              <div class="timeline-org">Periyar University</div>
+              <div class="timeline-desc">Core maths fundamentals, data structures, algorithms.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" style="background:var(--accent-blue);box-shadow:0 0 10px rgba(84,217,255,.5);">
+              </div>
+              <div class="timeline-period">2025</div>
+              <div class="timeline-title">Python Full Stack Certification</div>
+              <div class="timeline-org">Imagecon india</div>
+              <div class="timeline-desc">Python, Django, REST APIs, MySQL, deployment, authentication systems.</div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot" style="background:var(--accent-blue);box-shadow:0 0 10px rgba(84,217,255,.5);">
+              </div>
+              <div class="timeline-period">2026</div>
+              <div class="timeline-title">Graphic Designer</div>
+              <div class="timeline-org">Self leran</div>
+              <div class="timeline-desc">Adobe photoshop, Illstruator, Coraldraw, Figma, user research, prototyping,
+                interaction design principles.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════════════ PROJECTS ══════════════════════ -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:50px;">
+        <span class="section-label">My Work</span>
+        <h2 class="section-title">Project <span class="gradient-text">Universe</span></h2>
+        <p class="section-subtitle">A curated collection of work spanning code, design, and AI.</p>
+      </div>
+
+      <div class="filter-bar reveal">
+        <button class="filter-btn active" data-filter="all">All Work</button>
+        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+        <button class="filter-btn" data-filter="python">Python</button>
+        <button class="filter-btn" data-filter="ai">AI</button>
+        <button class="filter-btn" data-filter="design">Design</button>
+        <button class="filter-btn" data-filter="branding">Branding</button>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <div class="project-card" data-category="fullstack python" data-id="dream-cars">
+          <div class="project-thumb">
+            <div class="project-thumb-emoji">🚗</div>
+            <div class="project-thumb-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Full Stack · Python</div>
+            <div class="project-title">Dream Cars</div>
+            <div class="project-desc">Premium automotive booking platform built with Django. Features vehicle
+              catalogues, booking flow, user authentication and admin dashboard.</div>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Django</span>
+              <span class="tech-tag">MySQL</span>
+              <span class="tech-tag">Bootstrap</span>
+            </div>
+            <div class="project-actions">
+              <button class="project-btn primary" onclick="openModal('dream-cars')">View Details</button>
+              <button class="project-btn">GitHub</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="project-card" data-category="python fullstack" data-id="student-mgmt">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#0B0E14,#161B24);">
+            <div class="project-thumb-emoji">🎓</div>
+            <div class="project-thumb-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Python · Database</div>
+            <div class="project-title">Student Management System</div>
+            <div class="project-desc">Comprehensive database-driven academic management system with attendance tracking,
+              grades, and reporting modules.</div>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Django</span>
+              <span class="tech-tag">MySQL</span>
+              <span class="tech-tag">Charts.js</span>
+            </div>
+            <div class="project-actions">
+              <button class="project-btn primary" onclick="openModal('student-mgmt')">View Details</button>
+              <button class="project-btn">GitHub</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card" data-category="ai python" data-id="ai-assistant">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#0B0E14,#0a1520);">
+            <div class="project-thumb-emoji">🤖</div>
+            <div class="project-thumb-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">AI · Python</div>
+            <div class="project-title">AI Portfolio Assistant</div>
+            <div class="project-desc">Intelligent portfolio chatbot with natural language understanding, context-aware
+              responses about projects, skills, and services.</div>
+            <div class="project-tech">
+              <span class="tech-tag">Python</span>
+              <span class="tech-tag">Django</span>
+              <span class="tech-tag">AI API</span>
+              <span class="tech-tag">JavaScript</span>
+            </div>
+            <div class="project-actions">
+              <button class="project-btn primary" onclick="openModal('ai-assistant')">View Details</button>
+              <button class="project-btn">Demo</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="project-card" data-category="branding design" data-id="brand-identity">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#0D0B1A,#1B1030);">
+            <div class="project-thumb-emoji">💎</div>
+            <div class="project-thumb-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Branding · Identity</div>
+            <div class="project-title">Brand Identity System</div>
+            <div class="project-desc">Complete visual identity — logo system, colour palette, typography guide, brand
+              guidelines and marketing collateral.</div>
+            <div class="project-tech">
+              <span class="tech-tag">CorelDRAW</span>
+              <span class="tech-tag">Figma</span>
+              <span class="tech-tag">Illustrator</span>
+            </div>
+            <div class="project-actions">
+              <button class="project-btn primary" onclick="openModal('brand-identity')">View Details</button>
+              <button class="project-btn">Behance</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="project-card" data-category="design" data-id="auto-posters">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#0D1A0D,#102210);">
+            <div class="project-thumb-emoji">🏎️</div>
+            <div class="project-thumb-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">Design · Poster Art</div>
+            <div class="project-title">Automotive Design Collection</div>
+            <div class="project-desc">Premium vehicle poster series featuring cinematic compositions, dramatic lighting,
+              and high-impact typography for automotive brands.</div>
+            <div class="project-tech">
+              <span class="tech-tag">CorelDRAW</span>
+              <span class="tech-tag">Photoshop</span>
+              <span class="tech-tag">Typography</span>
+            </div>
+            <div class="project-actions">
+              <button class="project-btn primary" onclick="openModal('auto-posters')">View Details</button>
+              <button class="project-btn">Behance</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6 -->
+        <div class="project-card" data-category="design branding" data-id="portfolio-design">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#001520,#002035);">
+            <div class="project-thumb-emoji">🖥️</div>
+            <div class="project-thumb-overlay"></div>
+          </div>
+          <div class="project-info">
+            <div class="project-category">UI/UX · Design</div>
+            <div class="project-title">Creative Portfolio UI</div>
+            <div class="project-desc">Futuristic UI design system featuring dark glassmorphism, neon accents,
+              micro-interactions, and 3D visual elements.</div>
+            <div class="project-tech">
+              <span class="tech-tag">Figma</span>
+              <span class="tech-tag">Three.js</span>
+              <span class="tech-tag">GSAP</span>
+              <span class="tech-tag">CSS3</span>
+            </div>
+            <div class="project-actions">
+              <button class="project-btn primary" onclick="openModal('portfolio-design')">View Details</button>
+              <button class="project-btn">Live</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ PROJECT MODAL ═══ -->
+  <div class="project-modal-overlay" id="projectModalOverlay" onclick="closeModalOnBg(event)">
+    <div class="project-modal" id="projectModal">
+      <button class="project-modal-close" onclick="closeModal()">✕</button>
+      <div class="project-modal-image" id="modalThumb"
+        style="display:flex;align-items:center;justify-content:center;font-size:5rem;"></div>
+      <div class="project-modal-body">
+        <div class="project-modal-category" id="modalCategory"></div>
+        <div class="project-modal-title" id="modalTitle"></div>
+        <div class="project-modal-description" id="modalDesc"></div>
+        <div class="project-modal-tech" id="modalTech"></div>
+        <div class="project-modal-links" id="modalLinks"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════════════ SERVICES ══════════════════════ -->
+  <section class="section" id="services" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="reveal" style="text-align:center;margin-bottom:60px;">
+        <span class="section-label" style="justify-content:center;">What I Offer</span>
+        <h2 class="section-title">Services &amp; <span class="gradient-text">Solutions</span></h2>
+        <p class="section-subtitle" style="margin:0 auto;">Premium services tailored for startups, brands, and
+          visionaries.</p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">💻</div>
+          <div class="service-title">Full Stack Development</div>
+          <div class="service-desc">End-to-end web apps built with Python & Django — from architecture to deployment,
+            with clean APIs and secure backends.</div>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">🤖</div>
+          <div class="service-title">AI Integration</div>
+          <div class="service-desc">Smart chatbots, AI-powered features, and ML-ready backends. Keeping credentials
+            secure with environment-based configs.</div>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">🎨</div>
+          <div class="service-title">UI/UX Design</div>
+          <div class="service-desc">Figma designs and interactive prototypes — dark, futuristic, pixel-perfect — ready
+            for handoff or in-browser animation.</div>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">💎</div>
+          <div class="service-title">Brand Identity</div>
+          <div class="service-desc">Logo systems, colour palettes, typography guides, and full brand manuals for
+            businesses that want to stand out.</div>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🎬</div>
+          <div class="service-title">Creative Poster &amp; Print</div>
+          <div class="service-desc">High-impact automotive, event, and promotional posters designed in CorelDRAW and
+            Photoshop for print and digital.</div>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">🚀</div>
+          <div class="service-title">Web Performance &amp; SEO</div>
+          <div class="service-desc">Optimised loading, semantic structure, and Core Web Vitals — because speed and
+            discoverability matter.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════════════ REVIEWS ══════════════════════ -->
+  <section class="section" id="reviews">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:50px;">
+        <span class="section-label">Client Voices</span>
+        <h2 class="section-title">What They <span class="gradient-text">Say</span></h2>
+      </div>
+
+      <div class="testimonials-track">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"Suriya delivered a stunning automotive booking platform that exceeded our
+            expectations. The design is cinematic and the backend is rock-solid."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">🧑‍💼</div>
+            <div>
+              <div class="testimonial-name">Rajesh Kumar</div>
+              <div class="testimonial-role">Founder, Dream Motors</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"The brand identity Suriya created for us is exactly what we needed — modern,
+            bold, and unforgettable. Highly recommend his design work."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">👩‍💼</div>
+            <div>
+              <div class="testimonial-name">Priya Sharma</div>
+              <div class="testimonial-role">CEO, TechBrand Studio</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"The AI chatbot integration was seamless. It actually understands context and
+            gives smart answers. The code quality is excellent."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">🧑‍🔬</div>
+            <div>
+              <div class="testimonial-name">Ahmed Farooq</div>
+              <div class="testimonial-role">CTO, NeuralPulse</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-3">
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-text">"Our automotive poster series turned heads at every event. The composition and
+            colour work shows real artistic mastery. Will definitely work with Suriya again."</div>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">🏎️</div>
+            <div>
+              <div class="testimonial-name">Vikram Singh</div>
+              <div class="testimonial-role">Marketing Head, Velocity Auto</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- ══════════════════════ CONTACT ══════════════════════ -->
+  <section class="section" id="contact" style="background:var(--bg-secondary);">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:60px;">
+        <span class="section-label">Get In Touch</span>
+        <h2 class="section-title">Let's Build Something <span class="gradient-text">Great</span></h2>
+        <p class="section-subtitle">Open for freelance, collaborations, and full-time opportunities.</p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Contact info -->
+        <div class="contact-info reveal">
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-value">suriyakrishna12002@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-value">Salem, TamilNadu</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div class="contact-item-label">Response Time</div>
+              <div class="contact-item-value">Within 24 hours</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon"><i class="fas fa-circle"
+                style="color:var(--accent-lime);font-size:.5rem;"></i></div>
+            <div>
+              <div class="contact-item-label">Status</div>
+              <div class="contact-item-value">🟢 Available for Work</div>
+            </div>
+          </div>
+
+          <!-- Social links -->
+          <div style="display:flex;gap:10px;margin-top:10px;">
+            <a href="#" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" title="Behance"><i class="fab fa-behance"></i></a>
+            <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <!-- Contact form -->
+        <form class="contact-form reveal reveal-delay-2" onsubmit="handleFormSubmit(event)">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input class="form-input" type="text" placeholder="YOUR NAME" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <input class="form-input" type="email" placeholder="hello@company.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <input class="form-input" type="text" placeholder="Project collaboration" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-textarea" placeholder="Tell me about your project..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            <i class="fas fa-paper-plane"></i> &nbsp;Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════ FOOTER ══════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">SURIYA KRISHNA</div>
+          <div class="footer-brand-desc">AI Creative Developer & Visual Designer. Building futuristic digital
+            experiences from India to the world.</div>
+          <div class="footer-social">
+            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Navigate</div>
+          <div class="footer-links">
+            <a href="#about" class="footer-link">About</a>
+            <a href="#skills" class="footer-link">Skills</a>
+            <a href="#experience" class="footer-link">Experience</a>
+            <a href="#projects" class="footer-link">Projects</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Services</div>
+          <div class="footer-links">
+            <a href="#services" class="footer-link">Full Stack Dev</a>
+            <a href="#services" class="footer-link">AI Integration</a>
+            <a href="#services" class="footer-link">UI/UX Design</a>
+            <a href="#services" class="footer-link">Brand Identity</a>
+          </div>
+        </div>
+        <div>
+          <div class="footer-heading">Contact</div>
+          <div class="footer-links">
+            <a href="mailto:suriyakrishna122002@gmail.com" class="footer-link">Email Me</a>
+            <a href="#contact" class="footer-link">Hire Me</a>
+            <a href="#contact" class="footer-link">Collaborate</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Suriya Krishna. All rights reserved.</div>
+        <div class="footer-made">Crafted with <span>♥</span> &amp; <span>⚡</span> — Future Digital Lab 2030</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════ AI CHAT ══════════════════════ -->
+  <button class="ai-chat-btn" id="aiChatBtn" title="Chat with AI Assistant">✦</button>
+
+  <div class="ai-chat-window" id="aiChatWindow">
+    <div class="ai-chat-header">
+      <div class="ai-chat-avatar">✦</div>
+      <div>
+        <div class="ai-chat-name">SK Assistant</div>
+        <div class="ai-chat-status">● Online · AI Powered</div>
+      </div>
+      <div class="ai-chat-close" id="aiChatClose">✕</div>
+    </div>
+    <div class="ai-chat-messages" id="aiMessages">
+      <div class="ai-msg bot">👋 Hey! I'm Suriya's AI assistant. Ask me anything about his skills, projects, or how to
+        work with him.</div>
+    </div>
+    <div class="ai-quick-replies" id="aiQuickReplies">
+      <button class="quick-reply" onclick="quickReply('What are your skills?')">Skills</button>
+      <button class="quick-reply" onclick="quickReply('Show me your projects')">Projects</button>
+      <button class="quick-reply" onclick="quickReply('How do I hire you?')">Hire</button>
+      <button class="quick-reply" onclick="quickReply('What tech do you use?')">Tech Stack</button>
+    </div>
+    <div class="ai-chat-input-row">
+      <input class="ai-chat-input" id="aiChatInput" placeholder="Ask something..." />
+      <button class="ai-send-btn" onclick="sendChatMessage()"><i class="fas fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════ SCROLL TO TOP ══════════════════════ -->
+  <button class="scroll-top" id="scrollTopBtn" onclick="scrollToTop()" title="Back to top">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- ══════════════════════ SCRIPTS ══════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="static/js/main.js"></script>
+</body>
+
+</html>
